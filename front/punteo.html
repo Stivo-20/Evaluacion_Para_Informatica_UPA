@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +8,25 @@
 </head>
 <body>
     <main>
-        <h1>Bienvenidos</h1>
+        <h1>Ingreso de punteo</h1>
         <p>Seleccione una Opción</p>
+
+        <form id="userForm_punteo" novalidate>
+            <div class="form-group">
+                <label for="correo">Correo Usuario:</label>
+                <input type="correo" id="correo" name="correo" placeholder="Ej. ejemplo@correo.com">
+                <span class="error-texto" id="error-correo"></span>
+            </div>
+            <div class="form-group">
+                <label for="punteo">Puntuacion:</label>
+                <input type="number" id="punteo" name="punteo" placeholder="Rango de 0 a 100">
+                <span class="error-texto" id="error-punteo"></span>
+            </div>
+        
+            <button type="submit" class="boton" id="btn-ingresar">Ingresar</button>
+            <span id="mensaje-exito" style="display: none; color: green; margin-top: 10px;"></span>
+        </form>
     </main>
+        <script src="punteo.js"></script>
 </body>
 </html>

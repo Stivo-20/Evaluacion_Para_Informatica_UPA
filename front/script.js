@@ -26,7 +26,7 @@ const errorEmail = document.getElementById('error-email');
 const nombreRegex = /^[a-zA-Z\s]+$/;
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const telefonoRegex = /^[0-9]+$/;
-const fechaRegex = /^(\d{2}-\d{2}-\d{4})$/; 
+const fechaRegex = /^(\d{2}-\d{2}-\d{4})$/;
 
 fechaInput.addEventListener('input', () => {
     const fechastring = fechaInput.value;
@@ -74,6 +74,7 @@ function mostrarError(input, span, mensaje) {
         const fecha = fechaInput.value.trim();
         const telefono = telefonoInput.value.trim();
         const email = emailInput.value.trim();
+        
 
         if (nombre === '' || !nombreRegex.test(nombre)) {
             mostrarError(nombreInput, errorusuario, 'El nombre solo debe contener letras y espacios.');
@@ -102,6 +103,7 @@ function mostrarError(input, span, mensaje) {
         } else {
             ocultarError(emailInput, errorEmail);
         }
+        
 
         return esValido;
     }
@@ -145,6 +147,7 @@ function mostrarError(input, span, mensaje) {
             email: emailInput.value.trim()
         };
 
+        
         try {
             const respuesta = await fetch('http://localhost:3000/guardar_usuario', { 
                 method: 'POST', 
@@ -179,7 +182,7 @@ function mostrarError(input, span, mensaje) {
         } finally {
             btnEnviar.disabled = false;
             btnEnviar.textContent = 'Enviar Datos';
-        }
+        }     
 }
 });
 
